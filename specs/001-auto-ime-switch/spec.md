@@ -1,115 +1,137 @@
-# Feature Specification: [FEATURE NAME]
+# 功能规格说明书：IntelliJ IDEA 自动输入法切换插件
 
-**Feature Branch**: `[###-feature-name]`  
-**Created**: [DATE]  
-**Status**: Draft  
-**Input**: User description: "$ARGUMENTS"
+**功能分支**: `001-auto-ime-switch`
+**创建日期**: 2026-03-23
+**状态**: 草稿
+**需求描述**: "我想开发一个IDEA的插件，功能是可以自动切换输入法，判断条件是光标前是中文时切换中文输入法英文时切换英文输入法，版本支持2025-2024"
 
-## User Scenarios & Testing *(mandatory)*
+## 澄清
 
-<!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
-  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
-  you should still have a viable MVP (Minimum Viable Product) that delivers value.
-  
-  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
-  Think of each story as a standalone slice of functionality that can be:
-  - Developed independently
-  - Tested independently
-  - Deployed independently
-  - Demonstrated to users independently
--->
+### 2026-03-23 会议
 
-### User Story 1 - [Brief Title] (Priority: P1)
-
-[Describe this user journey in plain language]
-
-**Why this priority**: [Explain the value and why it has this priority level]
-
-**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
-
-**Acceptance Scenarios**:
-
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+- Q: 平台支持范围 → A: C - 主要IDE（IntelliJ IDEA + PyCharm + WebStorm）
+- Q: 数字和符号输入行为 → A: 中文 - 查看前一个字符来决定，保持中文优先
+- Q: 操作系统支持 → A: D - Windows + macOS + Linux
+- Q: 设置界面 → A: A - IDE标准设置/Preferences对话框（Plugins分类下）
+- Q: IME切换失败时的行为 → A: B - 显示通知，提醒用户切换失败
+- Q: CHK014 - 假设5与research矛盾 → A: 使用IntelliJ平台标准机制（通过JNA/JNI实现平台特定IME切换，融入IntelliJ插件架构）
+- Q: CHK017 - 200ms切换目标 → A: 越短越好，最好用户无感知（目标<50ms）
 
 ---
 
-### User Story 2 - [Brief Title] (Priority: P2)
+## 用户场景与测试 *(必填)*
 
-[Describe this user journey in plain language]
+## 用户场景与测试 *(必填)*
 
-**Why this priority**: [Explain the value and why it has this priority level]
+### 用户故事 1 - 中文输入法自动切换 (优先级: P1)
 
-**Independent Test**: [Describe how this can be tested independently]
+作为开发人员，我在编写包含中文注释和英文标识符的代码时，希望在中文字符后输入时输入法自动切换为中文，这样就不需要每次手动切换输入法。
 
-**Acceptance Scenarios**:
+**优先级原因**: 这是插件的核心功能，是插件价值的体现。没有此功能，插件毫无意义。
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+**独立测试**: 可以在光标位于中文字符后时进行完整测试，通过按键验证中文输入法是否自动激活。为双语编码提供直接价值。
 
----
+**验收场景**:
 
-### User Story 3 - [Brief Title] (Priority: P3)
+1. **假设** 光标位于编辑器中中文字符后（如"代码"），**当** 用户移动光标或输入时，**那么** 系统自动激活中文输入法。
 
-[Describe this user journey in plain language]
-
-**Why this priority**: [Explain the value and why it has this priority level]
-
-**Independent Test**: [Describe how this can be tested independently]
-
-**Acceptance Scenarios**:
-
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+2. **假设** 光标位于包含中文文本的行尾，**当** 用户将光标移动到该位置，**那么** 系统在50毫秒内自动激活中文输入法（用户无感知）。
 
 ---
 
-[Add more user stories as needed, each with an assigned priority]
+### 用户故事 2 - 英文输入法自动切换 (优先级: P1)
 
-### Edge Cases
+作为开发人员，我在编写代码时，希望在英文字母后输入时输入法自动切换为英文，这样我可以继续编写代码而无需手动切换输入法。
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
--->
+**优先级原因**: 这是自动切换功能的必要补充，完成完整的自动切换行为。
 
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+**独立测试**: 可以在光标位于英文字母后（如"var"）时进行完整测试，通过按键验证英文输入法是否自动激活。提高编码效率。
 
-## Requirements *(mandatory)*
+**验收场景**:
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
--->
+1. **假设** 光标位于编辑器中英文字母后（如"var"），**当** 用户移动光标或输入时，**那么** 系统自动激活英文输入法。
 
-### Functional Requirements
+2. **假设** 光标位于仅包含英文单词的行尾，**当** 用户将光标移动到该位置，**那么** 系统在50毫秒内自动激活英文输入法（用户无感知）。
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+---
 
-*Example of marking unclear requirements:*
+### 用户故事 3 - 启用/禁用开关 (优先级: P2)
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+作为用户，我希望能够开启或关闭自动输入法切换功能，以便在需要时临时禁用该功能。
 
-### Key Entities *(include if feature involves data)*
+**优先级原因**: 用户控制对可用性至关重要。某些用户可能在特定情况下更喜欢手动控制。
 
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+**独立测试**: 可以通过关闭功能进行完整测试，验证无自动切换发生，然后重新开启并验证自动切换恢复。
 
-## Success Criteria *(mandatory)*
+**验收场景**:
 
-<!--
-  ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
--->
+1. **假设** 自动输入法切换功能已启用，**当** 用户通过设置将其关闭，**那么** 功能变得不活跃，不会发生自动输入法切换。
 
-### Measurable Outcomes
+2. **假设** 自动输入法切换功能已禁用，**当** 用户通过设置将其开启，**那么** 功能变得活跃，自动输入法切换恢复。
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+---
+
+### 用户故事 4 - 偏好设置持久化 (优先级: P2)
+
+作为回头用户，我希望我的偏好设置（启用/禁用状态）在IDE重启后被记住，这样就不需要在每次使用时重新配置插件。
+
+**优先级原因**: 如果不持久化，用户每次重启IDE后都需要重新启用功能，这会大大降低插件的价值。
+
+**独立测试**: 可以通过禁用功能、重启IDE、验证功能仍然处于禁用状态进行完整测试。
+
+**验收场景**:
+
+1. **假设** 用户已禁用自动输入法切换功能，**当** 用户重启IntelliJ IDEA，**那么** 该功能保持禁用状态。
+
+2. **假设** 用户已启用自动输入法切换功能，**当** 用户重启IntelliJ IDEA，**那么** 该功能保持启用状态。
+
+---
+
+### 边界情况
+
+- **文档开头时的光标**: 当光标在位置0（光标前没有字符），系统应默认使用英文输入法。
+- **混合内容**: 当光标位于标点符号后（逗号、句号），系统应查看前一个有意义的字符来决定输入法。
+- **基于选区的光标**: 当用户选择了文本且光标在一端时，检测应使用该边缘的字符。
+- **不可编辑区域**: 在只读文件或差异视图中，插件不应尝试切换输入法。
+- **快速光标移动**: 当光标快速移动经过一个区域时，输入法切换不应导致闪烁或延迟。
+- **多个IDE窗口**: 设置应独立应用于每个IDE实例。
+- **输入法切换失败**: 当切换操作失败时，系统应显示IDE通知提醒用户。
+
+## 需求 *(必填)*
+
+### 功能需求
+
+- **FR-001**: 系统必须检测活动编辑器中光标位置前的字符。
+- **FR-002**: 系统必须将检测到的字符分类为中文（CJK统一表意文字）或英文（ASCII字母A-Z，a-z）。
+- **FR-003**: 当前面的字符是中文时，系统必须自动切换到中文输入法。
+- **FR-004**: 当前面的字符是英文时，系统必须自动切换到英文输入法。
+- **FR-005**: 系统必须在IDE标准设置/Preferences对话框的Plugins分类下提供用户可访问的设置来启用或禁用自动切换功能。
+- **FR-006**: 系统必须在IDE会话之间持久化用户偏好设置（启用/禁用状态）。
+- **FR-007**: 系统必须支持IntelliJ IDEA、PyCharm和WebStorm的2024和2025版本。
+- **FR-008**: 系统不得在快速光标移动期间干扰打字。
+- **FR-009**: 系统必须在Windows、macOS和Linux操作系统上正常运行。
+- **FR-010**: 当输入法切换操作失败时，系统必须显示IDE通知提醒用户。
+
+### 关键实体 *(如果功能涉及数据)*
+
+- **输入上下文（InputContext）**: 表示输入法检测的上下文，包括光标前的字符及其分类（中文/英文/其他）。
+- **输入法状态（IMEState）**: 表示当前的输入法状态——中文模式或英文模式。
+- **用户偏好（UserPreferences）**: 存储用户设置，包括功能是否启用或禁用。在会话之间持久化。
+
+## 成功标准 *(必填)*
+
+### 可衡量指标
+
+- **SC-001**: 用户可以在混合中英文内容的打字会话中，无需手动切换输入法的时间占比达到90%以上。
+- **SC-002**: 自动输入法切换在光标位置变化后完成，目标是用户无感知（建议<50毫秒）。
+- **SC-003**: 该功能在正常打字期间不会造成任何明显的延迟或中断（用户满意度指标）。
+- **SC-004**: 插件在IntelliJ IDEA、PyCharm和WebStorm的2024和2025版本上都能正确安装和运行。
+- **SC-005**: 用户偏好设置在IDE重启后100%正确持久化。
+
+## 假设
+
+- **假设1**: 英文输入法模式意味着标准QWERTY键盘输入，无中文字符组合。
+- **假设2**: 中文输入法模式意味着活动输入法配置为中文输入（如拼音、五笔）。
+- **假设3**: 检测逻辑仅检查光标位置前的单个字符。
+- **假设4**: 当光标前是数字或符号时，系统查看前一个有意义的字符来决定输入法状态；除中文（CJK）和英文（ASCII字母）外的其他字符本身不触发输入法切换，系统保持当前输入法状态。
+- **假设5**: 插件将通过IntelliJ平台的插件架构，使用JNA（Windows/Linux）和JNI（macOS）实现平台特定的输入法切换，这是IntelliJ插件开发的标准模式。
