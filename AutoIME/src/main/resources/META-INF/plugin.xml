@@ -13,11 +13,10 @@
 
     <depends>com.intellij.modules.platform</depends>
 
-    <extensionPoints>
-    </extensionPoints>
-
     <extensions defaultExtensionNs="com.intellij">
-        <configurable instance="com.autoime.settings.AutoIMESettingsConfigurable" id="com.autoime.settings.AutoIMESettingsConfigurable"/>
+        <applicationConfigurable instance="com.autoime.settings.AutoIMESettingsConfigurable"
+                                id="com.autoime.settings.AutoIMESettingsConfigurable"
+                                displayName="Auto IME Switch"/>
     </extensions>
 
     <applicationService serviceImplementation="com.autoime.settings.AutoIMESettingsConfig"/>

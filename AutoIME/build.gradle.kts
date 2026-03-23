@@ -28,7 +28,7 @@ kotlin {
 
 intellij {
     pluginName = "Auto IME Switch"
-    version = "2024.2"
+    version = "2024.1"
     type = "IC"
     downloadSources = true
     updateSinceUntilBuild = true
@@ -39,6 +39,6 @@ tasks.test {
 }
 
 tasks.patchPluginXml {
-    sinceBuild.set("242")
-    untilBuild.set("245.*")
+    sinceBuild.set("241")
+    untilBuild.set("242.*")
 }

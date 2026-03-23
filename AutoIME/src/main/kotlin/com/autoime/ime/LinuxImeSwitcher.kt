@@ -17,9 +17,10 @@ class LinuxImeSwitcher : ImeSwitcher {
 
     private var currentMode: IMEMode = IMEMode.ENGLISH
 
+    private val x11: X11 by lazy { X11.INSTANCE }
+
     override fun switchToChinese(): Boolean {
         return try {
-            val x11 = X11.INSTANCE
             val display = x11.XOpenDisplay(null) ?: return false
 
             try {
@@ -36,17 +37,6 @@ class LinuxImeSwitcher : ImeSwitcher {
                 }
 
                 try {
-                    // Get keyboard controls to determine current group
-                    val ctrls = x11.XkbGetControls(display, keyboardDevice, keyboardDesc)
-                    if (ctrls == null) {
-                        // Fallback: try to set group directly
-                        val result = x11.XkbLockGroup(display, keyboardDevice, NativeLong(1))
-                        if (result) {
-                            currentMode = IMEMode.CHINESE
-                        }
-                        return result
-                    }
-
                     // Switch to group 1 (Chinese layout)
                     val result = x11.XkbLockGroup(display, keyboardDevice, NativeLong(1))
                     if (result) {
@@ -67,7 +57,6 @@ class LinuxImeSwitcher : ImeSwitcher {
 
     override fun switchToEnglish(): Boolean {
         return try {
-            val x11 = X11.INSTANCE
             val display = x11.XOpenDisplay(null) ?: return false
 
             try {
@@ -100,9 +89,9 @@ class LinuxImeSwitcher : ImeSwitcher {
     /**
      * JNA interface for X11/XKB functions.
      */
-    private interface X11 extends Library {
+    private interface X11 : Library {
         companion object {
-            val INSTANCE: X11 = Native.load("X11", X11::class.java)
+            val INSTANCE: X11 = Native.load("X11", X11::class.java) as X11
         }
 
         // Display functions
@@ -114,7 +103,6 @@ class LinuxImeSwitcher : ImeSwitcher {
         // XKB functions
         fun XkbAllocKeyboard(): Pointer?
         fun XkbFreeKeyboard(keyboardDesc: Pointer?)
-        fun XkbGetControls(display: Pointer?, deviceSpec: NativeLong, keyboardDesc: Pointer?): Pointer?
         fun XkbLockGroup(display: Pointer?, deviceSpec: NativeLong, group: NativeLong): Boolean
     }
 }

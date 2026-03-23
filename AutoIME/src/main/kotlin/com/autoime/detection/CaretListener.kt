@@ -7,6 +7,7 @@ import com.autoime.ime.IMEMode
 import com.autoime.settings.AutoIMESettingsConfig
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.notification.NotificationGroup
+import com.intellij.notification.NotificationDisplayType
 import com.intellij.notification.NotificationType
 import com.intellij.notification.Notifications
 
@@ -21,7 +22,6 @@ import com.intellij.notification.Notifications
  * - T014: caretPositionChanged() implementation
  * - T015: IME decision logic for CHINESE characters
  * - T016: Mixed content - look back for meaningful character
- * - T017: Selection-based cursor - detect at selection edge
  * - T018/T019: ENGLISH character handling (offset == 0 default)
  * - T020: Read-only files - skip IME switching
  * - T031d: Debounce mechanism for rapid cursor movement
@@ -49,7 +49,7 @@ class AutoIMECaretListener(
         val editor = event.editor ?: return
 
         // Skip if document is read-only (T020 -不可编辑区域)
-        if (editor.document.isWritable == false) {
+        if (!editor.document.isWritable) {
             return
         }
 
@@ -195,7 +195,7 @@ class AutoIMECaretListener(
     private fun showFailureNotification(targetMode: String) {
         val notification = NotificationGroup(
             "Auto IME Switch",
-            NotificationType.WARNING
+            NotificationDisplayType.BALLOON
         ).createNotification(
             "Auto IME Switch",
             "Failed to switch to $targetMode IME. Please check your system settings.",

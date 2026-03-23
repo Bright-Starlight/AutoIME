@@ -1,11 +1,9 @@
 package com.autoime.ime
 
 import com.sun.jna.Native
-import com.sun.jna.platform.win32.WinDef
 import com.sun.jna.platform.win32.WinDef.HWND
 import com.sun.jna.platform.win32.WinDef.LPARAM
 import com.sun.jna.platform.win32.WinDef.WPARAM
-import com.sun.jna.platform.win32.WinUser
 import com.sun.jna.win32.StdCallLibrary
 
 /**
@@ -19,11 +17,11 @@ class WindowsImeSwitcher : ImeSwitcher {
 
     private var currentMode: IMEMode = IMEMode.ENGLISH
 
+    private val user32: User32 by lazy { User32.INSTANCE }
+    private val imm32: Imm32 by lazy { Imm32.INSTANCE }
+
     override fun switchToChinese(): Boolean {
         return try {
-            val user32 = User32.INSTANCE
-            val imm32 = Imm32.INSTANCE
-
             // Get the foreground window handle
             val hwnd = user32.GetForegroundWindow() ?: return false
 
@@ -34,7 +32,7 @@ class WindowsImeSwitcher : ImeSwitcher {
             // IMC_SETOPENSTATUS = 0x001
             val result = user32.SendMessage(
                 imeWnd,
-                WinUser.WM_IME_CONTROL,
+                0x283,  // WM_IME_CONTROL
                 WPARAM(0x001),  // IMC_SETOPENSTATUS
                 LPARAM(0)
             )
@@ -52,16 +50,13 @@ class WindowsImeSwitcher : ImeSwitcher {
 
     override fun switchToEnglish(): Boolean {
         return try {
-            val user32 = User32.INSTANCE
-            val imm32 = Imm32.INSTANCE
-
             val hwnd = user32.GetForegroundWindow() ?: return false
             val imeWnd = imm32.ImmGetDefaultIMEWnd(hwnd) ?: return false
 
             // Close IME - send WM_IME_CONTROL with IMC_SETOPENSTATUS and lParam=0
             user32.SendMessage(
                 imeWnd,
-                WinUser.WM_IME_CONTROL,
+                0x283,  // WM_IME_CONTROL
                 WPARAM(0x001),  // IMC_SETOPENSTATUS
                 LPARAM(0)
             )
@@ -80,7 +75,7 @@ class WindowsImeSwitcher : ImeSwitcher {
      */
     private interface Imm32 : StdCallLibrary {
         companion object {
-            val INSTANCE: Imm32 = Native.load("imm32", Imm32::class.java)
+            val INSTANCE: Imm32 = Native.load("imm32", Imm32::class.java) as Imm32
         }
 
         /**
@@ -94,7 +89,7 @@ class WindowsImeSwitcher : ImeSwitcher {
      */
     private interface User32 : StdCallLibrary {
         companion object {
-            val INSTANCE: User32 = Native.load("user32", User32::class.java)
+            val INSTANCE: User32 = Native.load("user32", User32::class.java) as User32
         }
 
         fun GetForegroundWindow(): HWND?

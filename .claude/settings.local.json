@@ -3,7 +3,25 @@
     "allow": [
       "Bash(.specify/scripts/bash/update-agent-context.sh claude:*)",
       "Bash(.specify/scripts/bash/check-prerequisites.sh --json)",
-      "Bash(.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks)"
+      "Bash(.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks)",
+      "Bash(gh pr:*)",
+      "Bash(git config:*)",
+      "Bash(cd:*)",
+      "Bash(chmod +x /root/projects/AutoIME/AutoIME/gradlew)",
+      "Bash(curl -sL -o /root/projects/AutoIME/AutoIME/gradle/wrapper/gradle-wrapper.jar \"https://raw.githubusercontent.com/gradle/gradle/v8.5.0/gradle/wrapper/gradle-wrapper.jar\")",
+      "Bash(wget -q -O /root/projects/AutoIME/AutoIME/gradle/wrapper/gradle-wrapper.jar \"https://raw.githubusercontent.com/gradle/gradle/v8.5.0/gradle/wrapper/gradle-wrapper.jar\")",
+      "Bash(apt-get update:*)",
+      "Bash(apt-get install:*)",
+      "Bash(java -version)",
+      "Bash(./gradlew compileKotlin --no-daemon)",
+      "Bash(JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew compileKotlin --no-daemon -x runIde)",
+      "Bash(./gradlew compileKotlin -x runIde -x runIdePerformanceTest -x runIdeForUiTests -x buildSearchableOptions -x prepareSandbox -x prepareTestingSandbox --offline)",
+      "Bash(./gradlew compileKotlin -x runIde -x runIdePerformanceTest -x runIdeForUiTests -x buildSearchableOptions --offline)",
+      "Bash(JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew compileKotlin --no-daemon --console=plain)",
+      "Bash(git add:*)",
+      "Bash(git reset:*)",
+      "Bash(git commit:*)",
+      "Bash(./gradlew wrapper:*)"
     ]
   }
 }
