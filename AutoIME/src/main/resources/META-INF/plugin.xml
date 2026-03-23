@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://schemas.intellij.org/plugin/2023/extended"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://schemas.intellij.org/plugin/2023/extended http:// IntelliJ.org/schema/IntelliJPlugin/extended-plugin.xsd">
+
+    <id>com.autoime.auto-ime-switch</id>
+    <name>Auto IME Switch</name>
+    <vendor>AutoIME</vendor>
+    <description>Automatically switches input method based on character before cursor</description>
+    <version>1.0.0</version>
+
+    <idea-version since-build="242" until-build="245.*"/>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensionPoints>
+    </extensionPoints>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <configurable instance="com.autoime.settings.AutoIMESettingsConfigurable" id="com.autoime.settings.AutoIMESettingsConfigurable"/>
+    </extensions>
+
+    <applicationService serviceImplementation="com.autoime.settings.AutoIMESettingsConfig"/>
+
+    <applicationComponent interface="com.autoime.AutoIMEPlugin" implementation="com.autoime.AutoIMEPlugin"/>
+
+</plugin>
