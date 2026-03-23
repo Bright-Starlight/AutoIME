@@ -63,6 +63,7 @@ AutoIME/
   - CHINESE: U+4E00 到 U+9FFF (CJK 统一表意文字)
   - ENGLISH: A-Z, a-z (ASCII 字母)
   - OTHER: 其他所有字符
+- [ ] T009b [P] [US1] [US2] 为 `CharacterClassifier` 添加单元测试，验证中文字符、英文字符、数字、符号的正确分类
 
 ### 核心插件基础设施
 
@@ -174,7 +175,8 @@ AutoIME/
 - [ ] T028 [P] 使用正确的插件元数据更新 `plugin.xml`: 名称、版本、供应商、描述
 - [ ] T029 [P] 添加 `switchDelayMs` 设置（data-model: UserPreferences）用于可配置延迟
 - [ ] T030 处理"多个IDE窗口" - 设置独立应用于每个IDE实例
-- [ ] T031 性能优化 - 确保IME切换在50毫秒内完成 (SC-002)
+- [ ] T031 性能验证 - 确保IME切换在50毫秒内完成，输入延迟不超过5毫秒 (SC-002, SC-003, FR-008)
+- [ ] T031b [P] 添加集成测试验证 IME 切换实际生效 - 在光标移动后检测输入法状态变化
 - [ ] T032 [P] 为 JUnit 测试创建基本 Gradle 测试任务配置
 
 ---
@@ -261,15 +263,15 @@ T026: plugin.xml 服务注册
 
 | 指标 | 数量 |
 |------|------|
-| 总任务数 | 32 |
+| 总任务数 | 34 |
 | Phase 1 (初始化) | 4 |
 | Phase 2 (基础) | 6 |
 | Phase 3 (US1 - 中文) | 7 |
 | Phase 4 (US2 - 英文) | 3 |
 | Phase 5 (US3 - 开关) | 4 |
 | Phase 6 (US4 - 持久化) | 3 |
-| Phase 7 (收尾) | 5 |
-| 可并行 [P] | 18 |
+| Phase 7 (收尾) | 7 |
+| 可并行 [P] | 20 |
 
 ### 建议 MVP 范围
 
