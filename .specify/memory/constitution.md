@@ -36,11 +36,15 @@
 
 ### 语言规范 (VIII. Language Standard)
 
-**文档输出语言**: 所有规格文档（spec.md）必须使用**中文**编写。
+**文档输出语言**: 整个 feature 文档集必须使用**同一种语言**编写，以确保一致性和可读性。
 
-- 规格文档、用户场景、功能需求、成功标准等所有章节内容均须使用中文
-- 确保非技术背景的利益相关者也能阅读理解
-- 技术术语可保留英文原文以确保准确性
+- **约束范围**: 所有 feature 文档（spec.md、plan.md、tasks.md、research.md、data-model.md、quickstart.md、checklists/ 等）
+- **语言选择**: 建议使用中文编写，确保非技术背景的利益相关者也能阅读理解
+- **一致性要求**: 同一 feature 下的所有文档必须使用相同语言
+- **JSON 内容**: JSON 文件中的所有字符串值（key、description、notes 等）必须使用中文
+- **数据模型字段**: data-model.md 中的字段名称、类型描述、验证规则、枚举值描述等必须使用中文
+- **技术术语**: 可保留英文原文以确保准确性（如类名、API 名称、框架名称）
+- **代码注释**: 建议使用中文注释，保持与文档语言一致
 
 ## [SECTION_3_NAME]
 <!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->

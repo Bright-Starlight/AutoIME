@@ -1,8 +1,8 @@
 # 功能一致性检查清单：Auto IME Switch
 
-**Purpose**: 验证功能需求在不同章节和平台之间的一致性
-**Created**: 2026-03-23
-**Feature**: [spec.md](../spec.md)
+**目的**: 验证功能需求在不同章节和平台之间的一致性
+**创建日期**: 2026-03-23
+**功能**: [spec.md](../spec.md)
 
 ## 功能需求一致性
 
@@ -47,7 +47,7 @@
 - [ ] CHK021 - "输入法"在规格文档中是否始终指IME（Input Method Editor）而非键盘布局？[Consistency, Terminology]
 - [ ] CHK022 - "光标位置前"在边界情况中是否与FR-001的"光标位置前的字符"定义一致？[Consistency, Spec §边界/FR-001]
 
-## Notes
+## 备注
 
 - 检查清单主题：功能一致性
 - 深度：标准

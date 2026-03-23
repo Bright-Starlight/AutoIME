@@ -47,7 +47,7 @@
 | 字段 | 类型 | 描述 | 默认值 |
 |------|------|------|--------|
 | enabled | Boolean | 功能是否启用 | true |
-| switchDelayMs | Int | 切换延迟（毫秒） | 100 |
+| switchDelayMs | Int | 切换延迟（毫秒） | 50 |
 | lastUpdated | Long | 最后更新时间戳 | - |
 
 ---

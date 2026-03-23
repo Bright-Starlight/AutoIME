@@ -1,9 +1,9 @@
-# Implementation Plan: Auto IME Switch for IntelliJ IDEA
+# 实现计划：Auto IME Switch for IntelliJ IDEA
 
-**Branch**: `001-auto-ime-switch` | **Date**: 2026-03-23 | **Spec**: [spec.md](./spec.md)
-**Input**: Feature specification from `/specs/001-auto-ime-switch/spec.md`
+**分支**: `001-auto-ime-switch` | **日期**: 2026-03-23 | **规格**: [spec.md](./spec.md)
+**输入**: 来自 `/specs/001-auto-ime-switch/spec.md` 的功能规格
 
-## Summary
+## 摘要
 
 开发一个 IntelliJ IDEA 插件，根据光标前的字符类型自动切换输入法。当光标前是中文字符时自动切换到中文输入法，当光标前是英文字符时自动切换到英文输入法。
 
@@ -12,29 +12,31 @@
 - 通过平台特定代码（JNA/JNI）实现跨平台IME切换
 - 使用 `ConfigurableBase` + `PersistentStateComponent` 实现设置UI和持久化
 
-## Technical Context
+## 技术上下文
 
-**Language/Version**: Kotlin (JVM 17+) |
-**Primary Dependencies**: IntelliJ Platform SDK, JNA (Windows/Linux), JNI (macOS) |
-**Storage**: IDE Settings XML (auto-ime-switch-settings.xml) |
-**Testing**: IntelliJ plugin tests (JUnit) |
-**Target Platform**: Windows, macOS, Linux |
-**Project Type**: IntelliJ Platform Plugin (Desktop Application) |
-**Performance Goals**: IME切换在200ms内完成 |
-**Constraints**: 支持 IntelliJ IDEA/PyCharm/WebStorm 2024-2025 |
-**Scale/Scope**: 单用户桌面插件 |
+| 项目 | 值 |
+|------|------|
+| 语言/版本 | Kotlin (JVM 17+) |
+| 主要依赖 | IntelliJ Platform SDK, JNA (Windows/Linux), JNI (macOS) |
+| 存储 | IDE Settings XML (auto-ime-switch-settings.xml) |
+| 测试 | IntelliJ plugin tests (JUnit) |
+| 目标平台 | Windows, macOS, Linux |
+| 项目类型 | IntelliJ Platform Plugin (桌面应用) |
+| 性能目标 | IME切换在50ms内完成，用户无感知 |
+| 约束 | 支持 IntelliJ IDEA/PyCharm/WebStorm 2024-2025 |
+| 规模/范围 | 单用户桌面插件 |
 
-## Constitution Check
+## 宪法检查
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+*门槛: Phase 0 研究前必须通过。Phase 1 设计后重新检查。*
 
 | 检查项 | 状态 | 说明 |
 |--------|------|------|
-| 语言规范 (VIII) | ✅ 通过 | 规格文档使用中文编写 |
+| 语言规范 (VIII) | ✅ 通过 | 所有 feature 文档使用中文编写 |
 
-## Project Structure
+## 项目结构
 
-### Documentation (this feature)
+### 文档（此功能）
 
 ```text
 specs/001-auto-ime-switch/
@@ -46,7 +48,7 @@ specs/001-auto-ime-switch/
 └── tasks.md             # Phase 2 输出 (/speckit.tasks)
 ```
 
-### Source Code (repository root)
+### 源代码（仓库根目录）
 
 ```text
 AutoIME/
@@ -55,10 +57,10 @@ AutoIME/
 │   ├── ime/
 │   │   ├── ImeSwitcher.kt            # IME切换接口
 │   │   ├── WindowsImeSwitcher.kt      # Windows实现 (JNA)
-│   │   ├── MacOSImeSwitcher.kt        # macOS实现 (JNI)
+│   │   ├── MacOSImeSwitcher.kt       # macOS实现 (JNI)
 │   │   └── LinuxImeSwitcher.kt       # Linux实现 (JNA)
 │   ├── detection/
-│   │   ├── CaretListener.kt           # 光标监听
+│   │   ├── CaretListener.kt          # 光标监听
 │   │   ├── CharacterClassifier.kt     # 字符分类
 │   │   └── InputContext.kt           # 输入上下文
 │   └── settings/
@@ -70,24 +72,26 @@ AutoIME/
 └── settings.gradle.kts
 ```
 
-**Structure Decision**: 单项目结构，Kotlin + Gradle，平台特定实现通过接口抽象
+**结构决策**: 单项目结构，Kotlin + Gradle，平台特定实现通过接口抽象
 
-## Complexity Tracking
+## 复杂度跟踪
 
 > 无复杂度违规
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
+| 违规项 | 原因 | 被拒绝的更简单替代方案 |
+|--------|------|------------------------|
 | - | - | - |
 
-## Research Findings Summary
+## 研究发现摘要
 
 ### 1. 光标位置检测
+
 - **方案**: `CaretListener` + `EditorFactory.getEventMulticaster().addCaretListener()`
 - **字符获取**: `Document.getCharsSequence().charAt(offset - 1)`
-- **拒绝替代**: DocumentListener (无法检测光标移动), 键盘轮询 (不可靠)
+- **拒绝的替代**: DocumentListener (无法检测光标移动), 键盘轮询 (不可靠)
 
 ### 2. 跨平台IME切换
+
 - **关键发现**: IntelliJ Platform 不暴露IME切换API，需要原生代码
 - **Windows**: JNA + Imm32 API
 - **macOS**: JNI + Carbon TIS API
@@ -95,6 +99,7 @@ AutoIME/
 - **架构**: ImeSwitcher 接口 + 平台特定实现
 
 ### 3. 设置UI
+
 - **方案**: `ConfigurableBase` + `PersistentStateComponent`
 - **持久化**: `@State` + `@Storage` 注解，XML存储
 
