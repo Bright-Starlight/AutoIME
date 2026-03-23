@@ -52,6 +52,14 @@
 [SECTION_3_CONTENT]
 <!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
 
+### 对话语言规范
+
+**约束**: 所有 AI 回答必须使用**中文**，包括：
+- 分析报告
+- 问题说明
+- 代码注释
+- 任务描述
+
 ## Governance
 <!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 

@@ -176,7 +176,17 @@ AutoIME/
 - [ ] T029 [P] 添加 `switchDelayMs` 设置（data-model: UserPreferences）用于可配置延迟
 - [ ] T030 处理"多个IDE窗口" - 设置独立应用于每个IDE实例
 - [ ] T031 性能验证 - 确保IME切换在50毫秒内完成，输入延迟不超过5毫秒 (SC-002, SC-003, FR-008)
+  - **明确验收标准**: 切换延迟必须可测量且 <5ms (FR-008)
+  - **测试方法**: 记录光标移动时间戳和IME切换完成时间戳，计算差值
 - [ ] T031b [P] 添加集成测试验证 IME 切换实际生效 - 在光标移动后检测输入法状态变化
+- [ ] T031c [P] [FR-007] 添加跨IDE版本验证任务 - 确保插件在 IntelliJ IDEA、PyCharm、WebStorm 2024 和 2025 版本上正确安装
+  - 验证 `plugin.xml` 中的 `idea-version` 元素覆盖 2024-2025
+  - 使用 IntelliJ Platform Gradle Plugin 的 `runIde` 任务测试
+- [ ] T031d [P] 添加防抖机制 - 实现光标移动事件的节流/防抖，避免快速移动时频繁切换 (FR-008)
+  - 实现防抖窗口（如 16ms，约一帧）
+  - 确保 IME 切换不会导致输入闪烁或延迟
+- [ ] T031e [P] 添加切换事件日志 - 记录每次 IME 切换的时间戳、原因、结果，用于 SC-001 (90%免手动切换) 验证
+  - 日志应包含: timestamp, source (CARET_MOVE/TEXT_CHANGE), targetMode, success
 - [ ] T032 [P] 为 JUnit 测试创建基本 Gradle 测试任务配置
 
 ---
@@ -263,15 +273,15 @@ T026: plugin.xml 服务注册
 
 | 指标 | 数量 |
 |------|------|
-| 总任务数 | 34 |
+| 总任务数 | 38 |
 | Phase 1 (初始化) | 4 |
 | Phase 2 (基础) | 6 |
 | Phase 3 (US1 - 中文) | 7 |
 | Phase 4 (US2 - 英文) | 3 |
 | Phase 5 (US3 - 开关) | 4 |
 | Phase 6 (US4 - 持久化) | 3 |
-| Phase 7 (收尾) | 7 |
-| 可并行 [P] | 20 |
+| Phase 7 (收尾) | 11 |
+| 可并行 [P] | 24 |
 
 ### 建议 MVP 范围
 
